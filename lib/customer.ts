@@ -1,5 +1,5 @@
 import { clerkClient } from "@clerk/nextjs/server";
-import { stripe } from "./stripe";
+import { getStripe } from "./stripe";
 import type { MembershipMetadata } from "@/types";
 
 // Links a Clerk user to a Stripe customer. The Stripe customer ID is stored in the
@@ -10,7 +10,7 @@ export async function getOrCreateStripeCustomer(userId: string): Promise<string>
   const existing = user.privateMetadata?.stripeCustomerId as string | undefined;
   if (existing) return existing;
 
-  const customer = await stripe.customers.create({
+  const customer = await getStripe().customers.create({
     email: user.emailAddresses[0]?.emailAddress,
     name: [user.firstName, user.lastName].filter(Boolean).join(" ") || undefined,
     metadata: { clerkUserId: userId },

@@ -7,11 +7,14 @@ import { Badge } from "@/components/ui/Badge";
 import { ManageBillingButton } from "@/components/payments/ManageBillingButton";
 import { getTier } from "@/lib/content/support";
 import type { MembershipMetadata } from "@/types";
+import { authEnabled } from "@/lib/auth-enabled";
+import { WireframePage } from "@/components/wireframe/WireframePage";
 
 export const metadata = { title: "My account" };
 
 // Protected by middleware.ts — only signed-in users get here.
 export default async function AccountPage() {
+  if (!authEnabled) return <WireframePage title="My Account" count={2} />;
   const user = await currentUser();
   if (!user) redirect("/sign-in");
   const { membership } = (user.publicMetadata ?? {}) as MembershipMetadata;

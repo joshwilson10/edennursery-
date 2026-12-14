@@ -1,15 +1,15 @@
 import { WireframePage } from "@/components/wireframe/WireframePage";
 import { ButtonLink } from "@/components/ui/Button";
-import { stripe, formatUSD } from "@/lib/stripe";
+import { getStripe, formatUSD } from "@/lib/stripe";
 
 export const metadata = { title: "Thank You" };
 
 export default async function ThankYouPage({ searchParams }: { searchParams: Promise<{ session_id?: string }> }) {
   const { session_id } = await searchParams;
   let amount: string | null = null;
-  if (session_id) {
+  if (session_id && process.env.STRIPE_SECRET_KEY) {
     try {
-      const s = await stripe.checkout.sessions.retrieve(session_id);
+      const s = await getStripe().checkout.sessions.retrieve(session_id);
       if (s.amount_total) amount = formatUSD(s.amount_total);
     } catch { /* show generic thanks */ }
   }

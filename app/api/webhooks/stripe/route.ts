@@ -1,5 +1,5 @@
 import type Stripe from "stripe";
-import { stripe } from "@/lib/stripe";
+import { getStripe } from "@/lib/stripe";
 import { setMembership } from "@/lib/customer";
 
 // Stripe calls this after payments. It keeps the member's status in Clerk up to date.
@@ -10,7 +10,7 @@ export async function POST(req: Request) {
 
   let event: Stripe.Event;
   try {
-    event = stripe.webhooks.constructEvent(await req.text(), signature, secret);
+    event = getStripe().webhooks.constructEvent(await req.text(), signature, secret);
   } catch (err) {
     console.error("Stripe webhook signature failed", err);
     return new Response("Invalid signature", { status: 400 });

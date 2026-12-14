@@ -1,8 +1,9 @@
 import { auth } from "@clerk/nextjs/server";
 import type Stripe from "stripe";
-import { stripe } from "@/lib/stripe";
+import { getStripe } from "@/lib/stripe";
 import { getOrCreateStripeCustomer } from "@/lib/customer";
 import { getTier } from "@/lib/content/support";
+import { authEnabled, paymentsEnabled } from "@/lib/auth-enabled";
 
 type Body =
   | { kind: "donation"; amountCents: number; recurring: boolean }
@@ -10,7 +11,8 @@ type Body =
 
 export async function POST(req: Request) {
   const origin = new URL(req.url).origin;
-  const { userId } = await auth();
+  if (!paymentsEnabled) return Response.json({ error: "Payments are not set up yet." }, { status: 503 });
+  const { userId } = authEnabled ? await auth() : { userId: null };
   let body: Body;
   try { body = (await req.json()) as Body; } catch { return Response.json({ error: "Bad request" }, { status: 400 }); }
 
@@ -64,7 +66,7 @@ export async function POST(req: Request) {
   if (userId) params.customer = await getOrCreateStripeCustomer(userId);
 
   try {
-    const session = await stripe.checkout.sessions.create(params);
+    const session = await getStripe().checkout.sessions.create(params);
     return Response.json({ url: session.url });
   } catch (err) {
     console.error("Stripe checkout error", err);

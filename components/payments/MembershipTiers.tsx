@@ -3,10 +3,19 @@ import { useState } from "react";
 import { useAuth, SignInButton } from "@clerk/nextjs";
 import { Button } from "@/components/ui/Button";
 import { membershipTiers } from "@/lib/content/support";
+import { authEnabled } from "@/lib/auth-enabled";
 import { startCheckout } from "./startCheckout";
 
 export function MembershipTiers() {
+  return authEnabled ? <TiersWithAuth /> : <Tiers signedIn={false} disabled />;
+}
+
+function TiersWithAuth() {
   const { isSignedIn } = useAuth();
+  return <Tiers signedIn={Boolean(isSignedIn)} />;
+}
+
+function Tiers({ signedIn, disabled = false }: { signedIn: boolean; disabled?: boolean }) {
   const [loading, setLoading] = useState<string | null>(null);
   const [error, setError] = useState("");
 
@@ -28,7 +37,9 @@ export function MembershipTiers() {
             <ul className="mt-4 flex-1 space-y-2 text-sm text-ink/80">
               {t.perks.map((p) => <li key={p}>✓ {p}</li>)}
             </ul>
-            {isSignedIn ? (
+            {disabled ? (
+              <Button className="mt-6" disabled>Coming soon</Button>
+            ) : signedIn ? (
               <Button className="mt-6" disabled={loading !== null} onClick={() => join(t.id)}>
                 {loading === t.id ? "Redirecting…" : "Join today"}
               </Button>

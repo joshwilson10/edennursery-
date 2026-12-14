@@ -4,6 +4,7 @@ import { Fraunces, Inter } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { site } from "@/lib/site";
+import { authEnabled } from "@/lib/auth-enabled";
 import "./globals.css";
 
 // Fonts: change here and the whole site updates (see docs/design-prompt/03-typography.md)
@@ -16,8 +17,7 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
-  return (
-    <ClerkProvider>
+  const page = (
       <html lang="en" className={`${heading.variable} ${body.variable}`}>
         <body className="flex min-h-screen flex-col bg-white font-body text-ink antialiased">
           <a href="#main" className="sr-only focus:not-sr-only focus:absolute focus:p-3">Skip to content</a>
@@ -26,6 +26,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
           <Footer />
         </body>
       </html>
-    </ClerkProvider>
   );
+  // Accounts switch on automatically once the Clerk keys are set.
+  return authEnabled ? <ClerkProvider>{page}</ClerkProvider> : page;
 }

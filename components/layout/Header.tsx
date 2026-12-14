@@ -3,6 +3,7 @@ import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
 import { NavMenu } from "./NavMenu";
 import { MobileMenu } from "./MobileMenu";
 import { AnnouncementBar } from "./AnnouncementBar";
+import { authEnabled } from "@/lib/auth-enabled";
 
 export function Header() {
   return (
@@ -19,6 +20,8 @@ export function Header() {
               <circle cx="11" cy="11" r="7" /><path d="m20 20-3.5-3.5" />
             </svg>
           </Link>
+          {authEnabled && (
+            <>
           <SignedOut>
             <SignInButton mode="modal">
               <button className="hidden rounded-full px-3 py-2 text-sm font-semibold text-brand-900 hover:bg-brand-50 sm:block">
@@ -30,6 +33,8 @@ export function Header() {
             <Link href="/account" className="hidden px-2 text-sm font-semibold text-brand-900 sm:block">My account</Link>
             <UserButton />
           </SignedIn>
+            </>
+          )}
           <Link href="/support/donate"
             className="hidden rounded-full bg-brand-500 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-700 sm:block">
             Donate
