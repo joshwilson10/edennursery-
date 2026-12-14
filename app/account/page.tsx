@@ -1,6 +1,7 @@
 import { currentUser } from "@clerk/nextjs/server";
 import { redirect } from "next/navigation";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { Slide } from "@/components/wireframe/Slide";
+import { Category } from "@/components/wireframe/Category";
 import { ButtonLink } from "@/components/ui/Button";
 import { Badge } from "@/components/ui/Badge";
 import { ManageBillingButton } from "@/components/payments/ManageBillingButton";
@@ -18,10 +19,10 @@ export default async function AccountPage() {
 
   return (
     <>
-      <PageHeader eyebrow="My account" title={`Hi ${user.firstName ?? "there"}!`} />
-      <div className="container grid gap-6 py-14 md:grid-cols-2">
-        <section className="rounded-card bg-white p-6 shadow-sm ring-1 ring-black/5">
-          <h2 className="font-heading text-2xl text-brand-900">Membership</h2>
+      <Slide title="My Account" />
+      <Category n={1}>
+        <div className="rounded-card bg-white p-6 shadow-sm ring-1 ring-black/5">
+          <h3 className="font-heading text-2xl text-brand-900">Membership</h3>
           {membership ? (
             <div className="mt-4 space-y-2">
               <p>{getTier(membership.tier)?.name ?? membership.tier} membership <Badge>{membership.status}</Badge></p>
@@ -30,16 +31,14 @@ export default async function AccountPage() {
               )}
             </div>
           ) : (
-            <p className="mt-4 text-ink/70">You're not a member yet.</p>
+            <p className="mt-4 text-ink/70">Not a member yet.</p>
           )}
           {!active && <ButtonLink href="/support/membership" className="mt-6">Become a member</ButtonLink>}
-        </section>
-        <section className="rounded-card bg-white p-6 shadow-sm ring-1 ring-black/5">
-          <h2 className="font-heading text-2xl text-brand-900">Billing & gifts</h2>
-          <p className="mt-4 text-sm text-ink/70">Update your card, cancel recurring gifts and download receipts.</p>
-          <div className="mt-6"><ManageBillingButton /></div>
-        </section>
-      </div>
+        </div>
+      </Category>
+      <Category n={2}>
+        <ManageBillingButton />
+      </Category>
     </>
   );
 }

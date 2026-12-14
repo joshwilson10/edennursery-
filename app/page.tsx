@@ -1,28 +1,6 @@
-import { Hero } from "@/components/sections/Hero";
-import { ProgramCards } from "@/components/sections/ProgramCards";
-import { FeaturedEvent } from "@/components/sections/FeaturedEvent";
-import { BranchCards } from "@/components/sections/BranchCards";
-import { VolunteerCta } from "@/components/sections/VolunteerCta";
-import { RentalCards } from "@/components/sections/RentalCards";
-import { SupportGrid } from "@/components/sections/SupportGrid";
-import { PhotoStrip } from "@/components/sections/PhotoStrip";
-import { BlogPreview } from "@/components/sections/BlogPreview";
-import { NewsletterSignup } from "@/components/sections/NewsletterSignup";
+import { WireframePage } from "@/components/wireframe/WireframePage";
 
-// Home page — sections in order. Reorder or remove lines to change the page.
+// Home: slide + 10 categories (same order as the reference site's home page).
 export default function HomePage() {
-  return (
-    <>
-      <Hero />
-      <ProgramCards />
-      <FeaturedEvent />
-      <BranchCards />
-      <VolunteerCta />
-      <RentalCards />
-      <SupportGrid />
-      <PhotoStrip />
-      <BlogPreview />
-      <NewsletterSignup />
-    </>
-  );
+  return <WireframePage title="Home" count={10} boxes={{ 5: 1, 7: 4, 8: 4, 9: 4, 10: 1 }} />;
 }

@@ -1,4 +1,4 @@
-import { PageHeader } from "@/components/ui/PageHeader";
+import { WireframePage } from "@/components/wireframe/WireframePage";
 import { SearchBox } from "./SearchBox";
 import { programs } from "@/lib/content/programs";
 import { events } from "@/lib/content/events";
@@ -9,7 +9,6 @@ import { aboutPages } from "@/lib/content/about";
 
 export const metadata = { title: "Search" };
 
-// Simple site search over the content files.
 export default function SearchPage() {
   const index = [
     ...programs.map((p) => ({ title: p.title, text: p.summary, href: `/programs/${p.slug}`, type: "Program" })),
@@ -19,10 +18,5 @@ export default function SearchPage() {
     ...rentals.map((r) => ({ title: r.title, text: r.summary, href: `/rentals/${r.slug}`, type: "Rental" })),
     ...aboutPages.map((p) => ({ title: p.title, text: p.intro, href: `/about/${p.slug}`, type: "About" })),
   ];
-  return (
-    <>
-      <PageHeader title="Search" />
-      <div className="container py-10"><SearchBox index={index} /></div>
-    </>
-  );
+  return <WireframePage title="Search" count={1} content={{ 1: <SearchBox index={index} /> }} />;
 }

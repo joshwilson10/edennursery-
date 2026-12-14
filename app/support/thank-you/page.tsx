@@ -1,27 +1,29 @@
-import { PageHeader } from "@/components/ui/PageHeader";
+import { WireframePage } from "@/components/wireframe/WireframePage";
 import { ButtonLink } from "@/components/ui/Button";
 import { stripe, formatUSD } from "@/lib/stripe";
 
-export const metadata = { title: "Thank you" };
+export const metadata = { title: "Thank You" };
 
 export default async function ThankYouPage({ searchParams }: { searchParams: Promise<{ session_id?: string }> }) {
   const { session_id } = await searchParams;
   let amount: string | null = null;
-  let isMembership = false;
   if (session_id) {
     try {
       const s = await stripe.checkout.sessions.retrieve(session_id);
       if (s.amount_total) amount = formatUSD(s.amount_total);
-      isMembership = s.metadata?.kind === "membership";
     } catch { /* show generic thanks */ }
   }
   return (
-    <>
-      <PageHeader eyebrow="Thank you" title={isMembership ? "Welcome, member!" : "Thank you for your gift!"}
-        intro={amount ? `We received ${amount}. A receipt is on its way to your email.` : "A receipt is on its way to your email."}>
-        <ButtonLink href="/">Back to home</ButtonLink>
-        <ButtonLink href="/account" variant="secondary">My account</ButtonLink>
-      </PageHeader>
-    </>
+    <WireframePage title="Thank You" count={2} content={{
+      1: (
+        <div className="space-y-4">
+          {amount && <p className="text-lg font-semibold text-brand-700">Amount received: {amount}</p>}
+          <div className="flex gap-3">
+            <ButtonLink href="/">Home</ButtonLink>
+            <ButtonLink href="/account" variant="secondary">My account</ButtonLink>
+          </div>
+        </div>
+      ),
+    }} />
   );
 }

@@ -1,19 +1,11 @@
 import { notFound } from "next/navigation";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { ButtonLink } from "@/components/ui/Button";
-import { getProgram, programs } from "@/lib/content/programs";
+import { WireframePage } from "@/components/wireframe/WireframePage";
+import { programs, getProgram } from "@/lib/content/programs";
 
-export const generateStaticParams = () => programs.map((p) => ({ slug: p.slug }));
+export const generateStaticParams = () => programs.map((item) => ({ slug: item.slug }));
 
-export default async function ProgramPage({ params }: { params: Promise<{ slug: string }> }) {
-  const program = getProgram((await params).slug);
-  if (!program) notFound();
-  return (
-    <>
-      <PageHeader eyebrow={program.audience} title={program.title} intro={program.summary}>
-        <ButtonLink href="/events">See upcoming dates</ButtonLink>
-      </PageHeader>
-      <article className="container prose-body max-w-prose py-14">{program.body}</article>
-    </>
-  );
+export default async function DetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const item = getProgram((await params).slug);
+  if (!item) notFound();
+  return <WireframePage title={item.title} count={3} />;
 }

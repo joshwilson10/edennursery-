@@ -1,16 +1,11 @@
 import { notFound } from "next/navigation";
-import { PageHeader } from "@/components/ui/PageHeader";
-import { getPost, posts } from "@/lib/content/blog";
+import { WireframePage } from "@/components/wireframe/WireframePage";
+import { posts, getPost } from "@/lib/content/blog";
 
-export const generateStaticParams = () => posts.map((p) => ({ slug: p.slug }));
+export const generateStaticParams = () => posts.map((item) => ({ slug: item.slug }));
 
-export default async function PostPage({ params }: { params: Promise<{ slug: string }> }) {
-  const post = getPost((await params).slug);
-  if (!post) notFound();
-  return (
-    <>
-      <PageHeader eyebrow={`${post.author} · ${post.date}`} title={post.title} intro={post.excerpt} />
-      <article className="container prose-body max-w-prose py-14">{post.body}</article>
-    </>
-  );
+export default async function DetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const item = getPost((await params).slug);
+  if (!item) notFound();
+  return <WireframePage title={item.title} count={3} />;
 }

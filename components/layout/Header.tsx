@@ -1,6 +1,5 @@
 import Link from "next/link";
 import { SignedIn, SignedOut, SignInButton, UserButton } from "@clerk/nextjs";
-import { site } from "@/lib/site";
 import { NavMenu } from "./NavMenu";
 import { MobileMenu } from "./MobileMenu";
 import { AnnouncementBar } from "./AnnouncementBar";
@@ -11,7 +10,7 @@ export function Header() {
       <AnnouncementBar />
       <div className="container relative flex h-16 items-center justify-between gap-4">
         <Link href="/" className="font-heading text-2xl text-brand-700">
-          {site.name}
+          Logo
         </Link>
         <NavMenu />
         <div className="flex items-center gap-2">

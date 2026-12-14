@@ -1,16 +1,11 @@
 import { notFound } from "next/navigation";
-import { PageHeader } from "@/components/ui/PageHeader";
+import { WireframePage } from "@/components/wireframe/WireframePage";
 import { aboutPages, getAboutPage } from "@/lib/content/about";
 
-export const generateStaticParams = () => aboutPages.map((p) => ({ slug: p.slug }));
+export const generateStaticParams = () => aboutPages.map((item) => ({ slug: item.slug }));
 
-export default async function AboutSubPage({ params }: { params: Promise<{ slug: string }> }) {
-  const page = getAboutPage((await params).slug);
-  if (!page) notFound();
-  return (
-    <>
-      <PageHeader eyebrow="About" title={page.title} intro={page.intro} />
-      <article className="container prose-body max-w-prose py-14">{page.body}</article>
-    </>
-  );
+export default async function DetailPage({ params }: { params: Promise<{ slug: string }> }) {
+  const item = getAboutPage((await params).slug);
+  if (!item) notFound();
+  return <WireframePage title={item.title} count={3} />;
 }
