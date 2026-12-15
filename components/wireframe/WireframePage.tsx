@@ -8,16 +8,18 @@ import { Category } from "./Category";
  * and `boxes={{ 1: 4 }}` to change how many placeholder boxes a category shows.
  */
 export function WireframePage({
-  title, count = 3, content = {}, boxes = {},
+  title, count = 3, content = {}, boxes = {}, hero,
 }: {
   title: string;
+  /** Replaces the default slide at the top */
+  hero?: ReactNode;
   count?: number;
   content?: Record<number, ReactNode>;
   boxes?: Record<number, number>;
 }) {
   return (
     <>
-      <Slide title={title} />
+      {hero ?? <Slide title={title} />}
       {Array.from({ length: count }, (_, i) => i + 1).map((n) => (
         <Category key={n} n={n} boxes={boxes[n]}>{content[n]}</Category>
       ))}
