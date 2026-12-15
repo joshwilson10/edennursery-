@@ -2,11 +2,17 @@
 
 Paste this file (or attach it) at the start of a new AI chat to continue the project.
 It sums up everything decided and built so far. It is not a word-for-word chat log.
-Last updated: Update #2 (Dec 14, 2026, 8:10 pm ET).
+Last updated: Update #3 (Dec 14, 2026, 8:12 pm ET).
 
 > **Rules for the AI:**
 > - Keep this file current. Update it (and the changelog at the bottom) in the same commit as every change.
 > - Number every update: **Update #1, #2, #3…** Use the number in the changelog, in the commit message (`Update #N: …`) and when telling the owner what changed. The next number is one higher than the newest entry below.
+
+## ⚠️ START HERE: remind the owner at the start of the next session
+The owner asked to be reminded of this the next time we work on the project:
+1. **Set up Stripe payments**: Stripe keys + webhook in Vercel (see README → "Set up Stripe").
+2. **Set up Clerk login**: Clerk keys + webhook in Vercel (see README → "Set up Clerk").
+3. **Then work on the looks**: real logo, colors, fonts, photos and text, replacing the wireframe placeholders.
 
 ---
 
@@ -81,6 +87,7 @@ Sign up (Clerk) → Clerk webhook creates a Stripe customer (stored in the Clerk
 - Finally: Clerk and Stripe keys in Vercel, plus webhooks (see README).
 
 ## 10. Changelog (newest first)
+- **Update #3** (Dec 14, 8:12 pm): Saved progress. Added the START HERE reminder for next session (Stripe → Clerk → looks).
 - **Update #2** (Dec 14, 8:10 pm): Announcement bar changed from gold (`earth-500`) to green (`brand-700`, #2f5a24) to match the site.
 - **Update #1** (Dec 14, 8:09 pm): Started numbering updates. Every change from now on is Update #N.
 
