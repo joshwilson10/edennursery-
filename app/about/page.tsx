@@ -7,7 +7,7 @@ export const metadata = { title: "About Us" };
 // Photo: upload to public/images/blocks/ and set image="/images/blocks/mission.jpg"
 export default function AboutPage() {
   return (
-    <Block eyebrow="About Us" title="Our Mission" image="" imageAlt="Our team at work"
+    <Block eyebrow="About Us" title="Our Mission" image="/images/blocks/mission.jpg" imageAlt="Orange dahlias in bloom"
       cta={{ label: "Get a Quote", href: "/get-a-quote" }}>
       <p>{ex(14)}</p>
       <p>{ex(10)}</p>

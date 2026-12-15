@@ -2,7 +2,9 @@
 
 Paste this file (or attach it) at the start of a new AI chat to continue the project.
 It sums up everything decided and built so far. It is not a word-for-word chat log.
-Last updated: Dec 14, 2026.
+Last updated: Dec 14, 2026, 8:07 pm ET.
+
+> **Rule for the AI:** keep this file current. Update it (and the changelog at the bottom) in the same commit as every change.
 
 ---
 
@@ -37,7 +39,7 @@ Last updated: Dec 14, 2026.
 | Page | Route | What's there |
 |---|---|---|
 | Home | `/` | Split hero: text and buttons on the left, a **9:16 reel video/photo** slot on the right (set in `lib/content/home.ts`, files go in `public/media/`). Then Categories 1–10 |
-| About Us | `/about` | One **Block**: "Our Mission" text box + 4:5 photo box + Get a Quote button |
+| About Us | `/about` | One **Block**: "Our Mission" text box + 4:5 photo (orange dahlias, `public/images/blocks/mission.jpg`) + Get a Quote button |
 | Past Projects | `/past-projects` | Slide, then Category 1 = **scrollable gallery, 20 slots**, ‹ › arrows, click to enlarge (lightbox). Photos: `public/images/projects/` + `lib/content/projects.ts` |
 | Get a Quote | `/get-a-quote` | Slide, then Category 1 = quote form (name, email, phone, project type, details). **Not wired to send yet**: it only shows a thank-you |
 | Donate | `/support/donate` | Slide + donate form (one-time/monthly, presets/custom). Stripe Checkout once keys are added |
@@ -75,3 +77,11 @@ Sign up (Clerk) → Clerk webhook creates a Stripe customer (stored in the Clerk
 - Move markethackers.net → edennursery, then delete the market-hackers project (confirm first).
 - Decide what to do with the unused nature-center pages.
 - Finally: Clerk and Stripe keys in Vercel, plus webhooks (see README).
+
+## 10. Changelog (newest first)
+- **Dec 14, 8:07 pm**: Added owner's dahlia photo to the Our Mission Block. HANDOFF.md is now updated with every change.
+- **Dec 14, 8:05 pm**: About Us became a single Block (Our Mission). Created the reusable Block component (`docs/BLOCKS.md`). Created HANDOFF.md.
+- **Dec 14, 7:58 pm**: Vercel connected to joshwilson10/edennursery-. Auto-deploy works.
+- **Dec 14, 7:50 pm**: Home reel hero. New 5-item menu. Past Projects gallery. Get a Quote form.
+- **Dec 14, 5:50 pm**: First Vercel deploy (preview mode, no keys).
+- **Dec 14, earlier**: Full Next.js site, then wireframe mode.
