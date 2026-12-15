@@ -2,7 +2,7 @@
 
 Paste this file (or attach it) at the start of a new AI chat to continue the project.
 It sums up everything decided and built so far. It is not a word-for-word chat log.
-Last updated: Update #1 (Dec 14, 2026, 8:09 pm ET).
+Last updated: Update #2 (Dec 14, 2026, 8:10 pm ET).
 
 > **Rules for the AI:**
 > - Keep this file current. Update it (and the changelog at the bottom) in the same commit as every change.
@@ -81,6 +81,7 @@ Sign up (Clerk) → Clerk webhook creates a Stripe customer (stored in the Clerk
 - Finally: Clerk and Stripe keys in Vercel, plus webhooks (see README).
 
 ## 10. Changelog (newest first)
+- **Update #2** (Dec 14, 8:10 pm): Announcement bar changed from gold (`earth-500`) to green (`brand-700`, #2f5a24) to match the site.
 - **Update #1** (Dec 14, 8:09 pm): Started numbering updates. Every change from now on is Update #N.
 
 **Before numbering:**
