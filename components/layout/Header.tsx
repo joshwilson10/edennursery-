@@ -35,10 +35,6 @@ export function Header() {
           </SignedIn>
             </>
           )}
-          <Link href="/support/donate"
-            className="hidden rounded-full bg-brand-500 px-5 py-2 text-sm font-semibold text-white hover:bg-brand-700 sm:block">
-            Donate
-          </Link>
           <MobileMenu />
         </div>
       </div>

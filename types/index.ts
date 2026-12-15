@@ -1,5 +1,5 @@
 export type NavLink = { label: string; href: string; external?: boolean };
-export type NavGroup = { label: string; href: string; children: NavLink[] };
+export type NavGroup = { label: string; href: string; children?: NavLink[] };
 
 export type Branch = {
   slug: string;

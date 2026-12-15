@@ -19,20 +19,15 @@ export function Footer() {
             ))}
           </ul>
         </div>
-        <div className="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:grid-cols-6">
-          {mainNav.map((group) => (
-            <div key={group.label}>
-              <p className="text-sm font-semibold">{group.label}</p>
-              <ul className="mt-3 space-y-2">
-                {group.children.slice(0, 6).map((link) => (
-                  <li key={link.href + link.label}>
-                    <Link href={link.href} className="text-sm text-white/70 hover:text-white">{link.label}</Link>
-                  </li>
-                ))}
-              </ul>
-            </div>
-          ))}
-        </div>
+        <nav aria-label="Footer">
+          <ul className="flex flex-wrap gap-x-8 gap-y-3 md:justify-end">
+            {mainNav.map((item) => (
+              <li key={item.label}>
+                <Link href={item.href} className="text-sm font-semibold text-white/80 hover:text-white">{item.label}</Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </div>
       <div className="border-t border-white/10">
         <div className="container flex flex-wrap justify-between gap-2 py-5 text-xs text-white/60">
