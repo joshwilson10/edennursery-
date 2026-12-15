@@ -2,9 +2,11 @@
 
 Paste this file (or attach it) at the start of a new AI chat to continue the project.
 It sums up everything decided and built so far. It is not a word-for-word chat log.
-Last updated: Dec 14, 2026, 8:07 pm ET.
+Last updated: Update #1 (Dec 14, 2026, 8:09 pm ET).
 
-> **Rule for the AI:** keep this file current. Update it (and the changelog at the bottom) in the same commit as every change.
+> **Rules for the AI:**
+> - Keep this file current. Update it (and the changelog at the bottom) in the same commit as every change.
+> - Number every update: **Update #1, #2, #3…** Use the number in the changelog, in the commit message (`Update #N: …`) and when telling the owner what changed. The next number is one higher than the newest entry below.
 
 ---
 
@@ -79,6 +81,9 @@ Sign up (Clerk) → Clerk webhook creates a Stripe customer (stored in the Clerk
 - Finally: Clerk and Stripe keys in Vercel, plus webhooks (see README).
 
 ## 10. Changelog (newest first)
+- **Update #1** (Dec 14, 8:09 pm): Started numbering updates. Every change from now on is Update #N.
+
+**Before numbering:**
 - **Dec 14, 8:07 pm**: Added owner's dahlia photo to the Our Mission Block. HANDOFF.md is now updated with every change.
 - **Dec 14, 8:05 pm**: About Us became a single Block (Our Mission). Created the reusable Block component (`docs/BLOCKS.md`). Created HANDOFF.md.
 - **Dec 14, 7:58 pm**: Vercel connected to joshwilson10/edennursery-. Auto-deploy works.
